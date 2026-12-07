@@ -55,6 +55,8 @@ def main(argv=None):
 
 
 def screenshots(app, out):
+    from PIL import Image
+
     from .keys import Key
 
     os.makedirs(out, exist_ok=True)
@@ -65,11 +67,14 @@ def screenshots(app, out):
             app.frame(time.monotonic())
             time.sleep(0.05)
 
-    def shot(name):
+    def shot(name, pressed=False):
+        if not pressed:  # drop leftovers from earlier steps (toasts, key flashes)
+            app.toast = None
+            app.flash_slot = None
         app.dirty = True
         img = app.frame(time.monotonic())
         img.save(os.path.join(out, name + ".png"))
-        img.resize((960, 510)).save(os.path.join(out, name + "@3x.png"))
+        img.resize((960, 510), Image.NEAREST).save(os.path.join(out, name + "@3x.png"))
         print("wrote", name)
 
     def key(name, char=None):
@@ -79,7 +84,7 @@ def screenshots(app, out):
     shot("1_player")
     key("9")  # -> Mode tab
     key("5")  # repeat (captured mid-press)
-    shot("2_mode")
+    shot("2_mode", pressed=True)
     settle(0.6)
     key("9")  # -> Queue tab
     settle(0.6)
@@ -109,7 +114,7 @@ def screenshots(app, out):
     key("9")  # wraps round to Player
     settle(0.3)
     key("5")  # pause (captured mid-press)
-    shot("9_paused")
+    shot("9_paused", pressed=True)
     app.w.stop()
     return 0
 

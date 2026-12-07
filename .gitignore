@@ -3,3 +3,4 @@ __pycache__/
 # Spotify login - never commit
 config.json
 .config/
+.claude/

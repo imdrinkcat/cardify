@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardify — CardputerZero 上的 Spotify 遥控器</title>
+<meta name="description" content="Cardify 把 M5Stack CardputerZero 变成口袋里的 Spotify 遥控器：正在播放、播放队列、歌单、搜索、切换设备，屏幕按钮正对着下方的按键。">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Cardify — CardputerZero 上的 Spotify 遥控器">
+<meta property="og:description" content="在 1.9 英寸屏幕上查看正在播放、播放队列、歌单、搜索和切换设备，按钮正对着按下它的键。">
+<meta property="og:image" content="https://imdrinkcat.github.io/cardify/screens/1_player@3x.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  body { line-height: 1.75; }
+  h1, h2 { letter-spacing: -0.01em; }
+  h1 { line-height: 1.12; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="">Cardify</a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#tabs">标签页</a>
+      <a href="#start">开始使用</a>
+      <a href="index.html" class="pill" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/imdrinkcat/cardify" class="pill">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">为 M5Stack CardputerZero 打造</span>
+        <h1>把 Spotify<br><span class="grad">装进口袋。</span></h1>
+        <p class="lead">Cardify 让 CardputerZero 变成一个小巧的 Spotify 遥控器：看正在播放、切歌、收藏、浏览播放队列和歌单、搜索，还能把音乐切到别的设备上 —— 每个按钮都正对着按下它的那个键。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#start">开始使用
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/imdrinkcat/cardify">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            在 GitHub 上查看</a>
+        </div>
+        <div class="meta"><span>免费开源（MIT）</span><span>纯 Python</span><span>设备上不保存 Client Secret</span></div>
+      </div>
+
+      <div class="stage">
+        <div class="device" aria-label="可交互的 CardputerZero 预览">
+          <div class="bezel"><div class="screen"><img id="screen-img" src="screens/1_player@3x.png" alt="Player 标签页"></div></div>
+          <div class="keys">
+            <button class="key edge" data-key="3" style="left:.3%" aria-label="3 键：上一个标签页">3<small>◀ 标签</small></button>
+            <button class="key" data-key="4" style="left:16.9%">4</button>
+            <button class="key" data-key="5" style="left:34.1%">5</button>
+            <button class="key" data-key="6" style="left:50.6%">6</button>
+            <button class="key" data-key="7" style="left:66.6%">7</button>
+            <button class="key" data-key="8" style="left:83.1%">8</button>
+            <button class="key edge" data-key="9" style="left:99.7%" aria-label="9 键：下一个标签页">9<small>标签 ▶</small></button>
+          </div>
+        </div>
+        <div class="device-caption" aria-live="polite">
+          <b id="tab-name">Player 播放</b>
+          <span id="tab-caption">上一首 · 播放/暂停 · 下一首 · 收藏 · 队列</span>
+          <div class="hint">试试看：点 <kbd>3</kbd> / <kbd>9</kbd>，或按 <kbd>←</kbd> <kbd>→</kbd> 切换标签页</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap center">
+      <div class="kicker">不用记快捷键</div>
+      <h2>按钮就在按键正上方</h2>
+      <p class="sub">CardputerZero 没有触摸屏，也没有方向键。所以 Cardify 把按钮画在屏幕最下面一排，每个按钮都正对着按下它的数字键 —— 和官方 App 的布局一样。左右两个角上的小箭头对应 3 和 9 键，用来切换标签页。</p>
+      <img class="keymap" src="keymap.png" alt="底部按钮栏与数字键 3–9 对齐" loading="lazy">
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">功能</div>
+      <h2>常用的功能，<br>都在 1.9 英寸的屏幕上。</h2>
+      <div class="grid features">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></div>
+          <h3>正在播放</h3><p>专辑封面、滚动显示的歌名（完整支持中日文）、实时进度和音量。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h8"/><path d="M18 15v6l4-3z" fill="currentColor"/></svg></div>
+          <h3>播放队列</h3><p>看清接下来要播什么，选中任意一首直接跳过去。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></div>
+          <h3>歌单</h3><p>你所有的歌单，按一下就开始播放。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>搜索</h3><p>用实体键盘输入，从这首歌所在的专辑开始播放，或加入播放队列。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="9" rx="2"/><rect x="16" y="8" width="5" height="11" rx="1.5"/><path d="M6 18h6"/></svg></div>
+          <h3>任意设备</h3><p>按两下，就能把播放切到手机、电脑或音箱上。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 4.4 13a5 5 0 0 1 7.1-7.1l.5.5.5-.5A5 5 0 0 1 19.6 13z"/></svg></div>
+          <h3>收藏与模式</h3><p>收藏到“已点赞的歌曲”，切换随机和循环，快进快退 10 秒。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+          <h3>轻快</h3><p>纯 Python 直接画到屏幕帧缓冲，不用编译，不需要桌面环境，按键立刻有反馈。</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>保护隐私</h3><p>使用 PKCE 登录，设备上不保存 Client Secret，只在本地保存 refresh token。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabs" class="alt">
+    <div class="wrap">
+      <div class="kicker">六个标签页</div>
+      <h2>按 3 或 9 在它们之间切换。</h2>
+      <p class="sub">4 – 8 键对应每个标签页上的 5 个按钮。</p>
+      <div class="grid tabs-grid">
+        <div class="shot"><img src="screens/1_player@3x.png" alt="Player 标签页" loading="lazy"><div><b>Player 播放</b><p>⏮ · ⏯ · ⏭ · ♥ · 队列</p></div></div>
+        <div class="shot"><img src="screens/2_mode@3x.png" alt="Mode 标签页" loading="lazy"><div><b>Mode 模式</b><p>随机 · 循环 · −10s · +10s · 帮助</p></div></div>
+        <div class="shot"><img src="screens/3_queue@3x.png" alt="Queue 标签页" loading="lazy"><div><b>Queue 播放队列</b><p>刷新 · ▲ · 跳到这首 · ▼ · 翻页</p></div></div>
+        <div class="shot"><img src="screens/4_lists@3x.png" alt="Lists 标签页" loading="lazy"><div><b>Lists 歌单</b><p>刷新 · ▲ · 播放 · ▼ · 翻页</p></div></div>
+        <div class="shot"><img src="screens/6_search_results@3x.png" alt="Search 标签页" loading="lazy"><div><b>Search 搜索</b><p>输入 · ▲ · 播放 · ▼ · 加入队列</p></div></div>
+        <div class="shot"><img src="screens/7_devices@3x.png" alt="Devices 标签页" loading="lazy"><div><b>Devices 设备</b><p>刷新 · ▲ · 切到此设备 · ▼</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="kicker">开始使用</div>
+      <h2>三步就能用起来。</h2>
+      <p class="sub">你需要一台连上 Wi-Fi、打开了 SSH 的 CardputerZero，以及一个 Spotify Premium 账号。</p>
+      <div class="grid steps">
+        <div class="card step">
+          <h3>创建 Spotify App</h3>
+          <ol>
+            <li>打开 <a href="https://developer.spotify.com/dashboard">Developer Dashboard</a> → <b>Create app</b></li>
+            <li>Redirect URI 填 <code>http://127.0.0.1:8888/callback</code></li>
+            <li>勾选 <b>Web API</b>，在 <b>User Management</b> 里加上你自己</li>
+            <li>复制 <b>Client ID</b></li>
+          </ol>
+        </div>
+        <div class="card step">
+          <h3>安装到设备上</h3>
+          <p>带端口转发 SSH 登录设备，然后下载并安装：</p>
+          <div class="code"><button class="copy" data-done="已复制">复制</button><pre><span class="c"># 在电脑上</span>
+ssh -L 8888:127.0.0.1:8888 用户名@设备IP
+<span class="c"># 在 CardputerZero 上</span>
+git clone https://github.com/imdrinkcat/cardify.git
+cd cardify &amp;&amp; sudo sh install.sh</pre></div>
+        </div>
+        <div class="card step">
+          <h3>登录一次</h3>
+          <p>把它打印的链接放到电脑浏览器里打开并同意授权，然后在主屏幕上打开 <b>Cardify</b>。</p>
+          <div class="code"><button class="copy" data-done="已复制">复制</button><pre>cardify-auth --client-id 你的ClientID</pre></div>
+        </div>
+      </div>
+      <div class="note"><span>💡</span><div><b>以后要更新？</b>运行 <code>cd ~/cardify &amp;&amp; git pull &amp;&amp; sudo sh install.sh</code>，登录信息会保留。还没有设备？在任何装了 Python 和 Pillow 的电脑上运行 <code>python3 -m cardify --demo --sim</code> 就能先试试。</div></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="kicker">进阶</div>
+      <h2>想要快捷键，也有。</h2>
+      <p class="sub">不用记也完全能用；但它们在任何标签页都有效，用的时候对应的按钮也会亮一下。</p>
+      <div class="kbd-table">
+        <div class="kbd-row"><div class="k"><kbd>Space</kbd></div><span>播放 / 暂停</span></div>
+        <div class="kbd-row"><div class="k"><kbd>Q</kbd><kbd>P</kbd><kbd>S</kbd><kbd>D</kbd></div><span>队列、歌单、搜索、设备</span></div>
+        <div class="kbd-row"><div class="k"><kbd>Z</kbd><kbd>C</kbd></div><span>上一首 / 下一首</span></div>
+        <div class="kbd-row"><div class="k"><kbd>L</kbd><kbd>U</kbd><kbd>R</kbd></div><span>收藏、随机、循环</span></div>
+        <div class="kbd-row"><div class="k"><kbd>F</kbd><kbd>X</kbd></div><span>音量 + / −</span></div>
+        <div class="kbd-row"><div class="k"><kbd>,</kbd><kbd>.</kbd></div><span>快退 / 快进 10 秒</span></div>
+        <div class="kbd-row"><div class="k"><kbd>M</kbd></div><span>静音</span></div>
+        <div class="kbd-row"><div class="k"><kbd>Esc</kbd></div><span>回到 Player · 退出</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Cardify 以 <a href="https://github.com/imdrinkcat/cardify/blob/main/LICENSE">MIT 协议</a>免费开源。本项目是独立项目，与 Spotify 和 M5Stack 没有关联，也未获得其认可或赞助。Spotify 是 Spotify AB 的商标。</p>
+    <p><a href="https://github.com/imdrinkcat/cardify">GitHub</a> · <a href="index.html" lang="en">English</a></p>
+  </div>
+</footer>
+
+<script>
+window.CARDIFY = {
+  paused: "screens/9_paused@3x.png",
+  tabs: [
+    { img: "screens/1_player@3x.png", name: "Player 播放", caption: "上一首 · 播放/暂停 · 下一首 · 收藏 · 队列" },
+    { img: "screens/2_mode@3x.png", name: "Mode 模式", caption: "随机 · 循环 · −10s · +10s · 帮助" },
+    { img: "screens/3_queue@3x.png", name: "Queue 播放队列", caption: "看接下来播什么，按 Jump 跳到任意一首" },
+    { img: "screens/4_lists@3x.png", name: "Lists 歌单", caption: "你的歌单，按一下就播放" },
+    { img: "screens/6_search_results@3x.png", name: "Search 搜索", caption: "输入关键词，播放或加入队列" },
+    { img: "screens/7_devices@3x.png", name: "Devices 设备", caption: "把播放切到手机、电脑或音箱" }
+  ]
+};
+</script>
+<script src="assets/device.js"></script>
+</body>
+</html>
