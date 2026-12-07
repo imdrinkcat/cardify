@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cardify
+Comment=Spotify remote control
+Exec=/usr/local/bin/cardify
+Icon=share/images/cardify_100.png
+Terminal=false
+Categories=AudioVideo;
+StartupNotify=false
